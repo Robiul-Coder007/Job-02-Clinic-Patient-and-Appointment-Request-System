@@ -7,7 +7,7 @@ Green Life Clinic Django project extended from Job 01 with database models, cust
 Run the following commands in the terminal:
 
 ```bash
-git clone https://github.com/Robiul-Coder007/Job-02-Clinic-Patient-and-Appointment-Request-System.git
+git clone https://github.com/Robiul-Coder007/Job-02-Clinic-Patient-and-Appointment-Request-System.git .
 cd Job-02-Clinic-Patient-and-Appointment-Request-System
 
 python -m venv env
@@ -20,8 +20,6 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
-
-> **Note:** Replace the repository URL above with your actual GitHub repository URL if different.
 
 ## Key Features
 - **Models & Custom Manager:** `Department`, `Doctor` (with `available_doctors` manager), `PatientProfile`, and `AppointmentRequest`.
