@@ -1,0 +1,33 @@
+from datetime import date
+from django.db.models import Count
+from clinic.models import Department, Doctor
+
+# 1. Create single & multiple records
+med = Department.objects.create(name='Medicine Department', floor='2nd Floor')
+child = Department.objects.create(name='Child Care Department', floor='3rd Floor')
+
+Doctor.objects.create(
+    name='Dr. Rafiq Ahmed', department=med, specialization='Medicine',
+    joining_date=date(2016, 5, 1), consultation_fee=800, is_available=True
+)
+Doctor.objects.bulk_create([
+    Doctor(name='Dr. Salma Begum', department=med, specialization='Skin', joining_date=date(2019, 8, 15), consultation_fee=1000, is_available=False),
+    Doctor(name='Dr. Tanvir Hasan', department=child, specialization='Child', joining_date=date(2014, 1, 10), consultation_fee=900, is_available=True),
+    Doctor(name='Dr. Nusrat Jahan', department=child, specialization='Eye', joining_date=date(2021, 3, 20), consultation_fee=700, is_available=True),
+])
+
+# 2. Queries: related records, count, order, custom manager
+Doctor.objects.select_related('department').order_by('consultation_fee')
+Department.objects.annotate(doctor_count=Count('doctors')).values('name', 'doctor_count')
+Doctor.available_doctors.all()
+
+# 3. Update & Delete
+doc = Doctor.objects.get(name='Dr. Salma Begum')
+doc.consultation_fee = 1100
+doc.save()
+
+temp = Doctor.objects.create(
+    name='Dr. Temp', department=med, specialization='Medicine',
+    joining_date=date(2026, 1, 1), consultation_fee=500, is_available=True
+)
+temp.delete()

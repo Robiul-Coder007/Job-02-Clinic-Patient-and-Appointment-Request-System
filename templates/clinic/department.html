@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-3">{{ dept_name }}</h2>
+<div class="row g-3">
+    {% for doc in doctors %}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ doc.name }}</h5>
+                <p class="mb-1"><strong>Specialization:</strong> {{ doc.specialization }}</p>
+                <p class="mb-1"><strong>Fee:</strong> {{ doc.consultation_fee|floatformat:2 }} BDT</p>
+                <p class="mb-3">
+                    <strong>Available:</strong>
+                    <span class="badge {% if doc.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                        {{ doc.is_available|yesno:"Yes,No" }}
+                    </span>
+                </p>
+                <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-sm btn-success">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">No doctors found in this department.</div>
+    </div>
+    {% endfor %}
+</div>
+<a href="{% url 'doctor_list' %}" class="btn btn-outline-secondary mt-3">Back to All Doctors</a>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3 text-danger">Delete Doctor</h2>
+                <p class="mb-3">
+                    Are you sure you want to delete <strong>{{ object.name }}</strong>? This action cannot be undone.
+                </p>
+
+                <ul class="list-group mb-4">
+                    <li class="list-group-item"><strong>Department:</strong> {{ object.department }}</li>
+                    <li class="list-group-item"><strong>Specialization:</strong> {{ object.specialization }}</li>
+                    <li class="list-group-item"><strong>Fee:</strong> {{ object.consultation_fee|floatformat:2 }} BDT</li>
+                    <li class="list-group-item">
+                        <strong>Availability:</strong>
+                        {% if object.is_available %}Available{% else %}Not Available{% endif %}
+                    </li>
+                </ul>
+
+                <form method="post" id="deleteDoctorForm">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger me-2">Confirm Delete</button>
+                    <a href="{% url 'manage_doctors' %}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

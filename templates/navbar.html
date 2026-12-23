@@ -1,0 +1,115 @@
+{% load static %}
+<div class="container mt-3">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success card shadow-sm rounded px-2">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="{% url 'home' %}">
+        <img src="{% static 'images/logo.jpg' %}" alt="Green Life Clinic Logo" class="clinic-logo rounded">
+        Green Life Clinic
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'home' %}">
+              <i class="fas fa-home me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'doctor_list' %}">
+              <i class="fas fa-user-md me-1"></i> Doctors
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-hospital me-1"></i> Departments
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {% for dept in departments %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'department' dept %}">{{ dept }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'enquiry' %}">
+              <i class="fas fa-envelope me-1"></i> Enquiry
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'about' %}">
+              <i class="fas fa-info-circle me-1"></i> About
+            </a>
+          </li>
+
+          {% if user.is_authenticated %}
+            {% if user.is_staff %}
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fas fa-user-shield me-1"></i> Manage
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="{% url 'manage_doctors' %}">Manage Doctors</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="{% url 'manage_appointments' %}">Manage Appointments</a>
+                  </li>
+                </ul>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link text-white" href="{% url 'my_appointments' %}">
+                  <i class="fas fa-calendar-check me-1"></i> My Appointments
+                </a>
+              </li>
+            {% endif %}
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-user-circle me-1"></i> {{ user.username }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                {% if not user.is_staff %}
+                  <li>
+                    <a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a>
+                  </li>
+                {% endif %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'request_appointment' %}">Request Appointment</a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a>
+                </li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'login' %}">
+                <i class="fas fa-sign-in-alt me-1"></i> Login
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'register' %}">
+                <i class="fas fa-user-plus me-1"></i> Register
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+
+        <form class="d-flex mt-2 mt-lg-0 ms-lg-2" role="search" method="GET" action="{% url 'doctor_list' %}">
+          <input class="form-control form-control-sm me-1" style="width: 150px;" type="search" name="s" 
+          value="{% if request.resolver_match.url_name == 'doctor_list' %}{{ request.GET.s|default:'' }}{% endif %}" 
+          placeholder="Search..." aria-label="Search doctors">
+          <button class="btn btn-sm btn-light text-success fw-semibold px-2" type="submit">Go</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</div>

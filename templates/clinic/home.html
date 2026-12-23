@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-4 p-md-5 mb-4 rounded bg-white shadow-sm border">
+    <h1 class="display-6 fw-bold text-success">Welcome to Green Life Clinic</h1>
+    <p class="lead">Find our specialist doctors, check availability, and send an enquiry online.</p>
+    <a href="{% url 'doctor_list' %}" class="btn btn-success me-2">Browse Doctors</a>
+    {% if user.is_authenticated and not user.is_staff %}
+        <a href="{% url 'request_appointment' %}" class="btn btn-outline-success me-2">Request Appointment</a>
+    {% elif not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-outline-success me-2">Register</a>
+    {% endif %}
+    <a href="{% url 'enquiry' %}" class="btn btn-outline-secondary">Send Enquiry</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Doctors</h5>
+                <h2 class="fw-bold mb-0">{{ total_doctors }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Available Today</h5>
+                <h2 class="fw-bold text-success mb-0">{{ available_count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3">Featured Doctors</h4>
+<div class="row g-3">
+    {% for doc in featured_doctors %}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <h5 class="card-title mb-0">{{ doc.name }}</h5>
+                    {% if doc.is_available %}
+                        <span class="badge text-bg-success">Available</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Unavailable</span>
+                    {% endif %}
+                </div>
+                <p class="card-text mb-1"><strong>Department:</strong> {{ doc.department }}</p>
+                <p class="card-text mb-1"><strong>Specialization:</strong> {{ doc.specialization }}</p>
+                <p class="card-text mb-3"><strong>Fee:</strong> BDT {{ doc.consultation_fee }}</p>
+                <div class="mt-auto">
+                    <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-sm btn-outline-success">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-light border mb-0">No featured doctors available right now.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
